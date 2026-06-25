@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "dev-loop": {
+      "command": "node",
+      "args": ["/abs/path/to/dev-loop-engine/engine/dist/index.js"],
+      "env": {
+        "DEV_LOOP_PROFILE": "example_project"
+      }
+    }
+  }
+}

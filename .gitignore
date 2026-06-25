@@ -1,0 +1,6 @@
+node_modules/
+dist/
+engine/assets/
+.dev-loop/
+*.log
+.DS_Store

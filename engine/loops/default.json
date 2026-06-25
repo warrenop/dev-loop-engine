@@ -1,0 +1,18 @@
+{
+  "name": "default",
+  "matchers": {
+    "approve": "approv|批准|同意|user-approved|认可",
+    "pass": "\\b(pass|passed|success|succeeded)\\b|通过|成功",
+    "clarify": "no-questions|无疑问|澄清|结论|已确认|已问|answered",
+    "negate": "\\bfail(ed|ing|ure)?\\b|\\bnot\\s+(pass|approv|ok|done)|未通过|未获?批准|不同意|无法通过|拒绝|✗|❌"
+  },
+  "phases": [
+    { "id": "INTAKE",      "gate": [ { "rule": "artifact-min-chars", "artifact": "context-map", "min": 40 } ] },
+    { "id": "CLARIFY",     "gate": [ { "rule": "evidence-or-artifact", "matcher": "clarify", "minEvidence": 12, "artifact": "context-map", "minArtifact": 120 } ] },
+    { "id": "INVESTIGATE", "budgeted": true, "gate": [ { "rule": "artifact-min-chars", "artifact": "context-map", "min": 200 } ] },
+    { "id": "PLAN",        "gate": [ { "rule": "artifact-written", "artifact": "plan", "msg": "plan-missing" }, { "rule": "approval", "flag": "plan", "matcher": "approve", "rejectNegation": true, "msg": "plan-unapproved" } ] },
+    { "id": "IMPLEMENT",   "gate": [ { "rule": "artifact-min-chars", "artifact": "progress", "min": 40 } ] },
+    { "id": "VERIFY",      "gate": [ { "rule": "evidence-matches", "matcher": "pass", "rejectNegation": true }, { "rule": "artifact-min-chars", "artifact": "progress", "min": 40, "requireWritten": false } ] },
+    { "id": "DONE",        "terminal": true }
+  ]
+}

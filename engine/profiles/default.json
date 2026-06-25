@@ -1,0 +1,6 @@
+{
+  "name": "default",
+  "budgets": { "read": 15, "grep": 20, "glob": 8, "semanticSearch": 6, "fetch": 2 },
+  "intake": "If the requirement comes from a prototype/PRD link, fetch it once and distill it into a task brief.",
+  "conventions": "Keep changes surgical and minimal; prefer reusing existing helpers/methods, recorded into context-map during INVESTIGATE."
+}
