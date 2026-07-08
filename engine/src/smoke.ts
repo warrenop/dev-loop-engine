@@ -99,7 +99,7 @@ check("INVESTIGATE->PLAN 调研充分通过", await advance(state, "PLAN"));
 
 // PLAN gate: plan written + approved
 check("PLAN->IMPLEMENT 无计划被拒", !(await advance(state, "IMPLEMENT")));
-await recordArtifact(state, "plan", "## 方案\n1. 扩展接口 ...\n## 验证\nmvn compile", "overwrite");
+await recordArtifact(state, "plan", "## 方案\n1. 扩展接口 `/api/products`，支持分页、筛选、排序参数，接口路径为 `/api/products`\n2. 新增 `ProductListDTO`，只返回前端需要的字段，避免过度查询，减少不必要的数据传输\n3. 复用 `ItemService.listItems()` 作为数据源，不重复实现查询逻辑，保持服务层的一致性\n4. 兼容原有入参格式，避免破坏现有调用方，确保向后兼容\n5. 新增单元测试覆盖新增接口参数组合，确保参数校验正确\n## 验证\nmvn compile\nmvn test -Dtest=ProductListTest", "overwrite");
 check("PLAN->IMPLEMENT 计划未批准被拒", !(await advance(state, "IMPLEMENT")));
 check("PLAN->IMPLEMENT 批准后通过", await advance(state, "IMPLEMENT", "user-approved"));
 check("approvals.plan 已置位", state.approvals.plan === true);
@@ -143,7 +143,7 @@ function gateOk(phase: Phase, to: Phase, ev: string | undefined, artifacts: any 
   if (r.ok && r.onPass) r.onPass(synth, ev);
   return r.ok;
 }
-const planArt = { plan: { written: true, chars: 100 }, "context-map": { written: true, chars: 300 } };
+const planArt = { plan: { written: true, chars: 250 }, "context-map": { written: true, chars: 300 } };
 check("PLAN: 'not approved' 不放行(否定词否决)", !gateOk("PLAN", "IMPLEMENT", "not approved", planArt));
 check("PLAN: '未批准' 不放行", !gateOk("PLAN", "IMPLEMENT", "未批准", planArt));
 check("PLAN: 'user-approved' 放行", gateOk("PLAN", "IMPLEMENT", "user-approved", planArt));
@@ -248,7 +248,7 @@ check("原语 evidence-or-artifact: map够长 放行", gate("CLARIFY", "INVESTIG
 check("原语 evidence-matches: pass+无否定 放行", gate("VERIFY", "DONE", "passed: x", synthArt("progress", true, 40)));
 check("原语 evidence-matches: 否定词 拦", !gate("VERIFY", "DONE", "build failed", synthArt("progress", true, 40)));
 check("原语 artifact-min-chars requireWritten:false(VERIFY progress 非written 仍按字数)", gate("VERIFY", "DONE", "passed", { progress: { written: false, chars: 40, updatedAt: "" } }));
-check("原语 approval: 已置位 放行", gate("PLAN", "IMPLEMENT", undefined, { plan: { written: true, chars: 1, updatedAt: "" } }, { plan: true }));
+check("原语 approval: 已置位 放行", gate("PLAN", "IMPLEMENT", undefined, { plan: { written: true, chars: 250, updatedAt: "" } }, { plan: true }));
 
 console.log(`\n结果:${pass} 通过 / ${fail} 失败`);
 await fs.rm(tmp, { recursive: true, force: true });

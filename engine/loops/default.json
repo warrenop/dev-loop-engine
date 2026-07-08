@@ -10,7 +10,7 @@
     { "id": "INTAKE",      "gate": [ { "rule": "artifact-min-chars", "artifact": "context-map", "min": 40 } ] },
     { "id": "CLARIFY",     "gate": [ { "rule": "evidence-or-artifact", "matcher": "clarify", "minEvidence": 12, "artifact": "context-map", "minArtifact": 120 } ] },
     { "id": "INVESTIGATE", "budgeted": true, "gate": [ { "rule": "artifact-min-chars", "artifact": "context-map", "min": 200 } ] },
-    { "id": "PLAN",        "gate": [ { "rule": "artifact-written", "artifact": "plan", "msg": "plan-missing" }, { "rule": "approval", "flag": "plan", "matcher": "approve", "rejectNegation": true, "msg": "plan-unapproved" } ] },
+    { "id": "PLAN",        "gate": [ { "rule": "artifact-min-chars", "artifact": "plan", "min": 200, "msg": "plan-too-short" }, { "rule": "approval", "flag": "plan", "matcher": "approve", "rejectNegation": true, "msg": "plan-unapproved" } ] },
     { "id": "IMPLEMENT",   "gate": [ { "rule": "artifact-min-chars", "artifact": "progress", "min": 40 } ] },
     { "id": "VERIFY",      "gate": [ { "rule": "evidence-matches", "matcher": "pass", "rejectNegation": true }, { "rule": "artifact-min-chars", "artifact": "progress", "min": 40, "requireWritten": false } ] },
     { "id": "DONE",        "terminal": true }

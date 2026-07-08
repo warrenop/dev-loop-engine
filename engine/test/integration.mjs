@@ -84,7 +84,7 @@ ok("调研充分可进 PLAN", (await client.callTool({ name: "dev_advance", argu
 // 6) PLAN:需计划 + 批准
 ok("无计划不能进 IMPLEMENT(2b)", (await client.callTool({ name: "dev_advance", arguments: { to: "IMPLEMENT" } })).isError === true);
 await client.callTool({ name: "dev_record", arguments: { artifact: "plan", mode: "overwrite",
-  content: "## 方案\n1. 扩展 controller 接口\n2. 新增 DTO 与 service\n## 验证\nmvn -q -pl app-admin -am compile" } });
+  content: "## 方案\n1. 扩展 controller 接口，新增 `/api/products` 端点，支持分页参数 `page` 和 `size`\n2. 新增 `ProductListDTO` 只返回前端需要的字段，避免不必要的数据传输\n3. 新增 `ProductService.listProducts()` 方法调用 `ItemService.listItems()` 复用现有逻辑\n4. 兼容原有入参格式，确保新增接口不破坏现有调用方代码\n5. 新增单元测试覆盖参数组合，包括边界值测试\n## 验证\nmvn -q -pl app-admin -am compile" } });
 ok("计划未批准不能进 IMPLEMENT(2b)", (await client.callTool({ name: "dev_advance", arguments: { to: "IMPLEMENT" } })).isError === true);
 ok("批准后可进 IMPLEMENT", (await client.callTool({ name: "dev_advance", arguments: { to: "IMPLEMENT", evidence: "user-approved" } })).isError !== true);
 
