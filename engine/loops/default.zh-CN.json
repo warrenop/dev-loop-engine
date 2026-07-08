@@ -96,6 +96,10 @@
     "resume.budgetLine": "{tool}: {used}/{limit} ({pct}%)",
     "resume.budgetOver": "{tool}: {used}/{limit} (⚠️ 已超限)",
     "resume.budgetNear": "{tool}: {used}/{limit} ({pct}% ⚠️ 近限)",
+    "resume.nextStepLabel": "## 下一步",
+    "resume.currentPhaseHint": "**当前阶段:** {hint}",
+    "resume.nextPhaseCmd": "**推进方法:** 调用 `dev_advance to={next} evidence=\"...\"`",
+    "resume.lastPhaseHint": "**阶段:** {phase}（最后阶段，等待完成）",
     "noActive": "当前没有活动的 loop。先调用 dev_start。",
     "noActiveResume": "当前没有可恢复的 loop(projectRoot={root},.active 未指向有效状态)。先调用 dev_start 开始。"
   }

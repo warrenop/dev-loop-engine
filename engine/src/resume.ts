@@ -4,8 +4,9 @@ import {
   LoopState,
   readArtifactBody,
 } from "./state.js";
-import { loadPack } from "./loop-pack.js";
+import { loadPack, LoopPack } from "./loop-pack.js";
 import { Catalog, loadCatalog, fmt } from "./catalog.js";
+import { nextPhaseOf } from "./index.js";
 
 /** One inlined artifact block. Phase-gating is decided by the caller. */
 async function artifactBlock(
@@ -41,6 +42,29 @@ function buildBudgetSection(state: LoopState, cat: Catalog): string[] {
 }
 
 /**
+ * Build the "next step" instruction lines shown at the bottom of resume output.
+ * Tells the agent what phase it is in and how to advance.
+ */
+function buildNextStepInstruction(
+  state: LoopState,
+  pack: LoopPack,
+  cat: Catalog,
+): string[] {
+  const next = nextPhaseOf(state.phase, pack.order);
+  const hint = cat.phases[state.phase]?.reminder || "";
+  const lines: string[] = ["", cat.ui["resume.nextStepLabel"]];
+  if (hint) {
+    lines.push(fmt(cat.ui["resume.currentPhaseHint"], { hint }));
+  }
+  if (next) {
+    lines.push(fmt(cat.ui["resume.nextPhaseCmd"], { next }));
+  } else {
+    lines.push(fmt(cat.ui["resume.lastPhaseHint"], { phase: state.phase }));
+  }
+  return lines;
+}
+
+/**
  * Build the curated resume payload for the active loop's current phase:
  * header + current-phase playbook + inlined context-map (always) + plan (>= PLAN).
  * Read-only; never mutates state.
@@ -60,5 +84,6 @@ export async function buildResumeText(state: LoopState): Promise<string> {
     parts.push(...(await artifactBlock(state, "plan", emptyLabel)));
   }
   parts.push(...buildBudgetSection(state, cat));
+  parts.push(...buildNextStepInstruction(state, pack, cat));
   return parts.join("\n");
 }

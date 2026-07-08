@@ -96,6 +96,10 @@
     "resume.budgetLine": "{tool}: {used}/{limit} ({pct}%)",
     "resume.budgetOver": "{tool}: {used}/{limit} (⚠️ exceeded)",
     "resume.budgetNear": "{tool}: {used}/{limit} ({pct}% ⚠️ near limit)",
+    "resume.nextStepLabel": "## Next Step",
+    "resume.currentPhaseHint": "**Current phase:** {hint}",
+    "resume.nextPhaseCmd": "**To advance:** Call `dev_advance to={next} evidence=\"...\"`",
+    "resume.lastPhaseHint": "**Phase:** {phase} (final phase, awaiting completion)",
     "noActive": "No active loop. Call dev_start first.",
     "noActiveResume": "No resumable loop (projectRoot={root}, .active does not point to a valid state). Call dev_start first."
   }

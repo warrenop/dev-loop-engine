@@ -70,7 +70,7 @@ function artifactLines(state: LoopState, cat: Catalog): string[] {
   });
 }
 
-function nextPhaseOf(p: Phase, order: string[]): Phase | null {
+export function nextPhaseOf(p: Phase, order: string[]): Phase | null {
   const i = order.indexOf(p);
   return i >= 0 && i < order.length - 1 ? order[i + 1] : null;
 }
