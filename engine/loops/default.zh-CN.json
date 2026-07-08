@@ -92,6 +92,10 @@
     "record.ok": "✓ 已写入 {file}(当前 {chars} 字)。",
     "resume.header": "↻ 恢复 loop:{task}(当前阶段 {phase} {title})",
     "resume.artifactEmpty": "(空)",
+    "resume.budgetLabel": "## 探索预算",
+    "resume.budgetLine": "{tool}: {used}/{limit} ({pct}%)",
+    "resume.budgetOver": "{tool}: {used}/{limit} (⚠️ 已超限)",
+    "resume.budgetNear": "{tool}: {used}/{limit} ({pct}% ⚠️ 近限)",
     "noActive": "当前没有活动的 loop。先调用 dev_start。",
     "noActiveResume": "当前没有可恢复的 loop(projectRoot={root},.active 未指向有效状态)。先调用 dev_start 开始。"
   }

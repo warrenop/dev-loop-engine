@@ -92,6 +92,10 @@
     "record.ok": "✓ wrote {file} (now {chars} chars).",
     "resume.header": "↻ Resume loop: {task} (current phase {phase} {title})",
     "resume.artifactEmpty": "(empty)",
+    "resume.budgetLabel": "## Exploration Budget",
+    "resume.budgetLine": "{tool}: {used}/{limit} ({pct}%)",
+    "resume.budgetOver": "{tool}: {used}/{limit} (⚠️ exceeded)",
+    "resume.budgetNear": "{tool}: {used}/{limit} ({pct}% ⚠️ near limit)",
     "noActive": "No active loop. Call dev_start first.",
     "noActiveResume": "No resumable loop (projectRoot={root}, .active does not point to a valid state). Call dev_start first."
   }
